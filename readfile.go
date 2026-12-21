@@ -34,9 +34,19 @@ import (
 // As with [os.ReadFile], reaching the end of the file is not considered to be
 // an error but normal operation, and thus not reported.
 func ReadFile(name string, buffer []byte) ([]byte, bool) {
+	buffer, err := ReadFileErr(name, buffer)
+	ok := err == nil
+	return buffer, ok
+}
+
+// ReadFileErr reads the contents of the named file into the supplied buffer,
+// growing the buffer as necessary, returning the contents and a nil error.
+// Except for returning an explicit error, its semantics are otherwise identical
+// to [ReadFile].
+func ReadFileErr(name string, buffer []byte) ([]byte, error) {
 	fd, err := unix.Open(name, unix.O_RDONLY, 0)
 	if err != nil {
-		return buffer, false
+		return buffer, err
 	}
 	defer func() { _ = unix.Close(fd) }()
 
@@ -57,10 +67,10 @@ func ReadFile(name string, buffer []byte) ([]byte, bool) {
 		}
 		buffer = buffer[:len(buffer)+n]
 		if err != nil {
-			return buffer, false
+			return buffer, err
 		}
 		if n == 0 {
-			return buffer, true
+			return buffer, nil
 		}
 		if len(buffer) == cap(buffer) {
 			d := append(buffer[:cap(buffer)], 0)

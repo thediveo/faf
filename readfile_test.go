@@ -42,12 +42,16 @@ var _ = Describe("ReadFile", func() {
 		buff, ok := ReadFile("./_testdata/non-existing", nil)
 		Expect(ok).To(BeFalse())
 		Expect(buff).To(BeNil())
+
+		Expect(ReadFileErr("./_testdata/non-existing", nil)).Error().To(HaveOccurred())
 	})
 
 	It("reads a file correctly, growing a buffer as needed", func() {
 		osrContents := Successful(os.ReadFile("LICENSE"))
 		contents := Ok(ReadFile("LICENSE", nil))
 		Expect(contents).To(Equal(osrContents))
+
+		Expect(Successful(ReadFileErr("LICENSE", nil))).To(Equal(osrContents))
 	})
 
 	It("reads a file correctly into a large enough buffer", func() {
