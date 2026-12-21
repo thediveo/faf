@@ -1,29 +1,28 @@
 module github.com/thediveo/faf
 
-go 1.25.0
+go 1.26.7
 
 require (
-	github.com/onsi/ginkgo/v2 v2.29.0
-	golang.org/x/sys v0.45.0
+	github.com/onsi/ginkgo/v2 v2.39.1
+	golang.org/x/sys v0.51.0
 )
 
 require (
-	github.com/Masterminds/semver/v3 v3.4.0 // indirect
+	github.com/Masterminds/semver/v3 v3.5.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/exp v0.0.0-20250106191152-7588d65b2ba8 // indirect
-	golang.org/x/mod v0.35.0 // indirect
-	golang.org/x/sync v0.20.0 // indirect
-	golang.org/x/text v0.37.0 // indirect
+	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	golang.org/x/mod v0.44.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
 
 require (
-	github.com/go-logr/logr v1.4.3 // indirect
+	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
-	github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 // indirect
-	github.com/onsi/gomega v1.41.0
-	github.com/thediveo/fdooze v0.3.2
-	github.com/thediveo/success v1.3.1
-	golang.org/x/net v0.55.0 // indirect
-	golang.org/x/tools v0.44.0 // indirect
+	github.com/google/pprof v0.0.0-20261211224611-a146631e369a // indirect
+	github.com/onsi/gomega v1.47.1
+	github.com/thediveo/fdooze v0.3.4
+	github.com/thediveo/success v1.4.0
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/tools v0.54.0 // indirect
 )
